@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { DeleteReviewButton, ReviewForm } from "@/components/admin-forms";
+import { requireAdmin } from "@/lib/supabase/auth";
+import type { Review } from "@/lib/supabase/types";
+
+export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ edit?: string }> }) { const { supabase } = await requireAdmin(); const { edit } = await searchParams; const { data } = await supabase.from("reviews").select("*").order("sort_order").order("created_at"); const reviews = (data ?? []) as Review[]; const editing = reviews.find((review) => review.id === edit);
+ return <><div className="admin-title"><p className="eyebrow">Guest stories</p><h1>Reviews</h1><p>Only publish feedback you have received from real guests.</p></div><div className="admin-manager"><ReviewForm item={editing}/><section className="admin-list"><div className="admin-list-heading"><h2>All reviews</h2>{editing ? <Link href="/admin/reviews">Cancel editing</Link> : null}</div>{reviews.length ? reviews.map((review) => <article className="admin-item" key={review.id}><div><h3>{review.reviewer_name}</h3><p>{review.review_text}</p><small>#{review.sort_order} · {review.is_published ? "Published" : "Private"}{review.is_featured ? " · Featured" : ""}</small></div><div className="admin-item-actions"><Link href={`/admin/reviews?edit=${review.id}`}>Edit</Link><DeleteReviewButton id={review.id}/></div></article>) : <p className="admin-empty">No reviews yet. Add a real guest story when one is available.</p>}</section></div></>; }
