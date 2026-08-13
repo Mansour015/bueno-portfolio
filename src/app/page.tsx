@@ -143,7 +143,10 @@ export default async function Home() {
         <nav aria-label="Footer navigation">
           {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         </nav>
-        <p>© {new Date().getFullYear()} Bueno. All photographs by Bueno.</p>
+        <div className="footer__meta">
+          <p>© {new Date().getFullYear()} Bueno. All photographs by Bueno.</p>
+          <p className="footer__credit">Website designed &amp; developed by <a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.name}</a></p>
+        </div>
       </footer>
     </main>
   );
